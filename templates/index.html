@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartCare AI | Heart Risk Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>♥ HeartCare <span>AI</span></h2>
+    <p class="menu-title">MAIN MENU</p>
+    <a class="active" href="/">⌂ Dashboard</a>
+    <a href="#assessment">♡ Risk Assessment</a>
+    <a href="#about">ⓘ About</a>
+    <div class="sidebar-bottom">AI Powered Healthcare</div>
+</div>
+
+<main class="main">
+    <header>
+        <div>
+            <p class="eyebrow">HEALTH INTELLIGENCE PLATFORM</p>
+            <h1>Heart Health Assessment</h1>
+            <p class="subtitle">Understand your heart health with AI-powered insights.</p>
+        </div>
+        <div class="status">● System Online</div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <p>WELCOME TO HEARTCARE AI</p>
+            <h2>Your heart health matters.</h2>
+            <span>Enter patient details to generate an estimated risk prediction.</span>
+        </div>
+        <div class="heart-icon">♥</div>
+    </section>
+
+    <section class="content" id="assessment">
+        <div class="section-heading">
+            <div>
+                <h2>Patient Information</h2>
+                <p>Fill in all 13 health parameters.</p>
+            </div>
+            <span class="required">* All fields required</span>
+        </div>
+
+        <form id="predictionForm">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Age</label>
+                    <input type="number" name="age" min="1" max="120" placeholder="e.g. 45" required>
+                </div>
+
+                <div class="field">
+                    <label>Sex</label>
+                    <select name="sex" required>
+                        <option value="">Select sex</option>
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Chest Pain Type</label>
+                    <select name="cp" required>
+                        <option value="">Select type</option>
+                        <option value="1">Typical Angina</option>
+                        <option value="2">Atypical Angina</option>
+                        <option value="3">Non-anginal Pain</option>
+                        <option value="4">Asymptomatic</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Resting Blood Pressure</label>
+                    <input type="number" name="trestbps" placeholder="e.g. 120" required>
+                </div>
+
+                <div class="field">
+                    <label>Cholesterol (mg/dl)</label>
+                    <input type="number" name="chol" placeholder="e.g. 200" required>
+                </div>
+
+                <div class="field">
+                    <label>Fasting Blood Sugar</label>
+                    <select name="fbs" required>
+                        <option value="">Select</option>
+                        <option value="1">Greater than 120 mg/dl</option>
+                        <option value="0">Less than or equal to 120 mg/dl</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Resting ECG</label>
+                    <select name="restecg" required>
+                        <option value="">Select</option>
+                        <option value="0">Normal</option>
+                        <option value="1">ST-T Abnormality</option>
+                        <option value="2">LV Hypertrophy</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Maximum Heart Rate</label>
+                    <input type="number" name="thalach" placeholder="e.g. 150" required>
+                </div>
+
+                <div class="field">
+                    <label>Exercise Induced Angina</label>
+                    <select name="exang" required>
+                        <option value="">Select</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Oldpeak</label>
+                    <input type="number" step="any" name="oldpeak" placeholder="e.g. 1.5" required>
+                </div>
+
+                <div class="field">
+                    <label>Slope</label>
+                    <select name="slope" required>
+                        <option value="">Select</option>
+                        <option value="1">Upsloping</option>
+                        <option value="2">Flat</option>
+                        <option value="3">Downsloping</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Number of Major Vessels (CA)</label>
+                    <select name="ca" required>
+                        <option value="">Select</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Thal</label>
+                    <select name="thal" required>
+                        <option value="">Select</option>
+                        <option value="3">Normal</option>
+                        <option value="6">Fixed Defect</option>
+                        <option value="7">Reversible Defect</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" id="predictBtn">♥ Generate Risk Assessment</button>
+        </form>
+
+        <div id="result" class="result hidden"></div>
+    </section>
+
+    <section class="disclaimer" id="about">
+        <strong>Medical Disclaimer</strong>
+        <p>This tool is an educational AI demonstration, not a medical diagnosis. Consult a qualified healthcare professional for medical advice.</p>
+    </section>
+
+    <footer>© 2026 HeartCare AI | Intelligent Healthcare Interface</footer>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
